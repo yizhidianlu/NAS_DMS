@@ -1,0 +1,29 @@
+services:
+  api:
+    image: entti-api:0.1.34
+    pull_policy: never
+    restart: unless-stopped
+    user: '1069:100'
+    environment:
+      TZ: Asia/Shanghai
+      ENTTI_ADMIN_TOKEN: ${ENTTI_ADMIN_TOKEN:?Missing NAS admin token}
+      ENTTI_PORTAL_SITE_ID: ${ENTTI_PORTAL_SITE_ID:-}
+      ENTTI_PORTAL_KEY: ${ENTTI_PORTAL_KEY:-}
+    volumes:
+      - ./storage/inbox:/inbox
+      - ./storage/videos:/videos
+      - ./storage/data:/data
+      - ./storage/export:/export
+    mem_limit: 1g
+  web:
+    image: entti-web:0.1.34
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - '__BIND_IP__:__PORT__:80'
+    volumes:
+      - ./storage/videos:/videos:ro
+      - ./storage/data:/data:ro
+    depends_on:
+      - api
+    mem_limit: 128m

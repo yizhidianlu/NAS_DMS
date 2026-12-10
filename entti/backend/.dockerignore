@@ -1,0 +1,4 @@
+devdata/
+tests/
+__pycache__/
+*.pyc

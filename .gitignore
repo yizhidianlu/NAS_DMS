@@ -1,0 +1,43 @@
+# Python / virtualenv / test caches
+.audit-venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.test-tmp/
+
+# Node / frontend builds
+node_modules/
+entti/frontend/dist/
+entti/frontend/dist-portal/
+
+# Runtime data, local databases, and offline release archives
+entti/devdata/
+entti/backend/devdata/
+entti/release/
+entti/docs/
+docs/
+tmp/
+output/
+.codex-remote-attachments/
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.zip
+*.tar
+*.tar.gz
+*.sha256
+*.handoff.json
+
+# Secrets, environment files, and local clinic documents
+.env
+.env.*
+!.env.example
+*账号*.html
+*.docx
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

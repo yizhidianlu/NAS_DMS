@@ -1,0 +1,980 @@
+{
+ "version": "2026-09-29",
+ "source": {
+  "people": "排班系统 PB_System：数据库/人力资源数据库/人力资源数据库.xlsx「01_科室总人数明细」。只取姓名、人员类别、一线/二线能力、常驻院区；一线、二线能力都没有的不收",
+  "rooms": "排班系统服务器版 web_static/app.js 的 SURGERY_ROOM_CATALOG"
+ },
+ "tiers": {
+  "senior": "主任、副主任、主治",
+  "doctor": "其他医生",
+  "nurse": "护理"
+ },
+ "sites": [
+  {
+   "site": "浦江",
+   "areas": [
+    {
+     "area": "E",
+     "rooms": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10"
+     ]
+    },
+    {
+     "area": "Y",
+     "rooms": [
+      "Y01",
+      "Y02",
+      "Y03",
+      "Y04",
+      "Y05",
+      "Y06",
+      "Y07",
+      "Y08",
+      "Y09",
+      "Y10"
+     ]
+    },
+    {
+     "area": "J",
+     "rooms": [
+      "J01",
+      "J02",
+      "J03"
+     ]
+    },
+    {
+     "area": "M",
+     "rooms": [
+      "M01",
+      "M02"
+     ]
+    }
+   ]
+  },
+  {
+   "site": "汾阳",
+   "areas": [
+    {
+     "area": "OR",
+     "rooms": [
+      "OR01",
+      "OR02",
+      "OR03",
+      "OR04",
+      "OR05",
+      "OR06",
+      "OR07",
+      "OR08",
+      "OR09",
+      "OR10",
+      "OR11",
+      "OR12",
+      "OR13",
+      "OR14",
+      "OR15",
+      "OR16",
+      "OR17",
+      "OR18",
+      "OR19",
+      "OR20",
+      "OR21",
+      "OR22",
+      "OR23",
+      "OR24",
+      "OR25",
+      "OR26",
+      "OR27",
+      "OR28",
+      "OR29",
+      "OR30"
+     ]
+    }
+   ]
+  },
+  {
+   "site": "浦东",
+   "areas": [
+    {
+     "area": "PDE",
+     "rooms": [
+      "PDE3",
+      "PDE4",
+      "PDE5",
+      "PDE6"
+     ]
+    },
+    {
+     "area": "PDY",
+     "rooms": [
+      "PDY4",
+      "PDY5",
+      "PDY6"
+     ]
+    }
+   ]
+  },
+  {
+   "site": "ICU/5号楼",
+   "areas": [
+    {
+     "area": "D",
+     "rooms": [
+      "D01",
+      "D02"
+     ]
+    }
+   ]
+  }
+ ],
+ "people": [
+  {
+   "name": "潘翔宇",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "彭莹",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "陈科宇",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "宁秋",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "陈元杰",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "ICU/5号楼"
+  },
+  {
+   "name": "高彦定",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "ICU/5号楼"
+  },
+  {
+   "name": "耿星宇",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "ICU/5号楼"
+  },
+  {
+   "name": "何雨欣",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "ICU/5号楼"
+  },
+  {
+   "name": "黄焱哲",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "ICU/5号楼"
+  },
+  {
+   "name": "李双双",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "ICU/5号楼"
+  },
+  {
+   "name": "李卫星",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "ICU/5号楼"
+  },
+  {
+   "name": "秦敏菊",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "ICU/5号楼"
+  },
+  {
+   "name": "陶智蔚",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": true,
+   "site": "ICU/5号楼"
+  },
+  {
+   "name": "夏莹",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "ICU/5号楼"
+  },
+  {
+   "name": "杨卫红",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": false,
+   "site": "ICU/5号楼"
+  },
+  {
+   "name": "张丹",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": false,
+   "site": "ICU/5号楼"
+  },
+  {
+   "name": "周汝元",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "ICU/5号楼"
+  },
+  {
+   "name": "迟淞元",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": false,
+   "site": "ICU/5号楼"
+  },
+  {
+   "name": "户燕红",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "王佳文",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "陈宇婧",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "陆瑾",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦东"
+  },
+  {
+   "name": "王圣钰",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦东"
+  },
+  {
+   "name": "夏俊明",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦东"
+  },
+  {
+   "name": "张成",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦东"
+  },
+  {
+   "name": "周瑜",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦东"
+  },
+  {
+   "name": "刘洪伟",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦东"
+  },
+  {
+   "name": "徐雯",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "叶佳妮",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "刘威",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "吕培培",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "徐伟豪",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "吴杰",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "王一如",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "江子扬",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "陆放然",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "韩园",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "侯慧艳",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "邱桢童",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "王昕沂",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "范庆",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "葛志强",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "规培1",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "黄有义",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "贾继娥",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "李杰",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "刘洪君",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "刘卫卫",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "刘晓钰",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "陆维莎",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "马梦洁",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "倪文文",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "钱兴隆",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "乔晖",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "魏玮",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "文佳",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "伍金红",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "肖亚男",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "徐静",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "仪修文",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "袁杭",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "张丽娟",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "张文娜",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "赵芝佳",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "周新怡",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "仇方圆",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "黄诗梦",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "金佳虞",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "盛新芳",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "陈璐",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "张睿扬",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "封莉莉",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "付海滨",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "蔡一榕",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "陈丹",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "陈丹丹",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "陈君亮",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "陈恺铮",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "傅丹云",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "胡春波",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "胡潇",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "黄文惠",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "金如意",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "刘婷洁",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "娄晓梅",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "陆艺",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "冉国",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "沈霞",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "宋巧",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "孙孝慧",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "谭放",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "万丽纯",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "王丽珺",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "吴佳旻",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "萧红燕",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "浦江"
+  },
+  {
+   "name": "徐睿",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "薛期能",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "姚峥",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "叶敏",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "易雯婧",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "张旭",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "朱跃新",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "周蓉",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "周俊伊",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "翁丽娜",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "乐伟",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "罗露",
+   "tier": "senior",
+   "first_line": true,
+   "second_line": true,
+   "site": "汾阳"
+  },
+  {
+   "name": "费文玲",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "蔡妮",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "王莉萍",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "裴蓉",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "潘昳婷",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "王子鸣",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "魏靖雯",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "尹璐",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "王昕",
+   "tier": "nurse",
+   "first_line": true,
+   "second_line": false,
+   "site": "浦江"
+  },
+  {
+   "name": "黄睦容",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "黄晓晴",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "叶樱",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  },
+  {
+   "name": "金玉",
+   "tier": "doctor",
+   "first_line": true,
+   "second_line": false,
+   "site": "汾阳"
+  }
+ ]
+}

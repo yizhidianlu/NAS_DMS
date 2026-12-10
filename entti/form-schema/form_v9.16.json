@@ -1,0 +1,515 @@
+{
+  "version": "9.16-r10",
+  "compatible_versions": ["9.16-r9", "9.16-r8", "9.16-r7", "9.16-r6", "9.16-r5", "9.16-r4", "9.16-r3", "9.16-r2"],
+  "title": "气管插管术前评估与插管后评价表",
+  "based_on": ["表单9.16", "术前气道评估细则 v0.5"],
+  "effective_from": "2026-09-18",
+  "notes": [
+    "r2 相对原表单 9.16 的三处改动（2026-09-18 定稿）：",
+    "1. 甲颏间距改三档、Mallampati 改四档，与 DIFFMASK 评分档位对齐；并从「外部指标」条件组中移出为常显字段——这两项是每例必做的常规气道评估，若留在条件组内，正常患者不填则 DIFFMASK 永远算不出来。",
+    "2. 新增 DAPS 分组，默认折叠、全部选填。",
+    "3. 「对声门有遮挡的会厌肿物」暂不加入，待临床确认后在此文件追加一条即可。",
+    "r3（2026-10-26）：第五部分气道相关疾病新增「声门下肿物」，按科室确认计为中度；既有字段与交接文件兼容。",
+    "r4（2026-10-26）：第五部分气道相关疾病新增「气管破裂」，按科室确认计为中度；兼容既有r2、r3交接文件。",
+    "r5：插管工具改为多选，兼容旧单选记录。",
+    "r6：插管工具新增「喉罩」，可单独选择或与其他工具组合选择；兼容既有r2至r5交接文件。",
+    "r7：气道相关疾病新增「喉狭窄」，分Ⅰ度、Ⅱ度、Ⅲ度；兼容既有r2至r6交接文件。",
+    "r8：气道相关疾病新增「声门术后改变」，作为独立记录选项；兼容既有r2至r7交接文件。",
+    "r9：声带肿物改用五档声门遮挡程度；历史程度及评分保留。",
+    "r10：气道相关疾病新增「下咽肿物」，作为独立记录选项。"
+  ],
+
+  "sections": [
+    {
+      "id": "demographics",
+      "title": "一、患者人口学资料",
+      "category": null,
+      "fields": [
+        {"key": "name", "label": "姓名", "type": "text", "required": true},
+        {"key": "name_pinyin", "label": "姓名拼音", "type": "text", "required": true,
+         "auto": "pinyin_of:name", "hint": "系统自动转写，多音字姓氏请核对后修正；归档后锁定"},
+        {"key": "age", "label": "年龄", "type": "number", "unit": "岁", "min": 0, "max": 120, "required": true},
+        {"key": "sex", "label": "性别", "type": "radio", "required": true,
+         "options": [{"value": "male", "label": "男"}, {"value": "female", "label": "女"}]},
+        {"key": "height_cm", "label": "身高", "type": "number", "unit": "cm", "min": 50, "max": 250, "required": true},
+        {"key": "weight_kg", "label": "体重", "type": "number", "unit": "kg", "min": 2, "max": 300, "required": true},
+        {"key": "bmi", "label": "BMI", "type": "computed", "compute": "bmi", "hint": "由身高体重自动计算"},
+        {"key": "hospital_id", "label": "住院号", "type": "text", "required": true,
+         "hint": "按原文保存，支持字母、横线和空格；请保留前导零及原有大小写"},
+        {"key": "surgery_date", "label": "手术日期", "type": "date", "required": true, "default": "tomorrow"},
+        {"key": "asa", "label": "ASA 分级", "type": "radio",
+         "options": [
+           {"value": "I", "label": "I 级（正常健康）"},
+           {"value": "II", "label": "II 级（轻度系统性疾病）"},
+           {"value": "III", "label": "III 级（重度系统性疾病）"},
+           {"value": "IV", "label": "IV 级（极重度系统性疾病，危及生命）"},
+           {"value": "V", "label": "V 级（濒死患者）"},
+           {"value": "VI", "label": "VI 级（脑死亡患者）"}
+         ]},
+        {"key": "prior_difficult_intubation", "label": "既往插管困难史", "type": "radio",
+         "options": [{"value": true, "label": "有"}, {"value": false, "label": "无"}]},
+        {"key": "diagnosis", "label": "疾病诊断", "type": "text"}
+      ]
+    },
+
+    {
+      "id": "airway_measurements",
+      "title": "二、常规气道测量",
+      "category": "anatomy",
+      "note": "每例必填。原表单把这两项放在「外部指标」条件组内，正常患者不填会导致 DIFFMASK 无法计算，故移出常显。",
+      "fields": [
+        {"key": "thyromental", "label": "甲颏间距", "type": "radio", "required": true,
+         "options": [
+           {"value": ">6.5", "label": "＞6.5 cm", "severity": "none"},
+           {"value": "6.0-6.5", "label": "6.0 ～ 6.5 cm", "severity": "moderate"},
+           {"value": "<6.0", "label": "＜6.0 cm", "severity": "severe"}
+         ]},
+        {"key": "mallampati", "label": "改良 Mallampati 分级", "type": "radio", "required": true,
+         "options": [
+           {"value": "I", "label": "Ⅰ 级", "severity": "none"},
+           {"value": "II", "label": "Ⅱ 级", "severity": "moderate"},
+           {"value": "III", "label": "Ⅲ 级", "severity": "moderate"},
+           {"value": "IV", "label": "Ⅳ 级", "severity": "severe"}
+         ]}
+      ]
+    },
+
+    {
+      "id": "special_history",
+      "title": "三、解剖异常相关因素 · 特殊病史",
+      "category": "anatomy",
+      "fields": [
+        {"key": "special_history", "type": "checkbox_group", "label": "特殊病史",
+         "gate": {"key": "has_special_history", "label": "特殊病史",
+                  "options": [{"value": true, "label": "有"}, {"value": false, "label": "无"}]},
+         "items": [
+           {"key": "diabetes", "label": "糖尿病", "severity": "mild"},
+           {"key": "acromegaly", "label": "肢端肥大症", "severity": "moderate"},
+           {"key": "snoring", "label": "鼾症", "severity": "moderate",
+            "hint": "睡眠时因气道狭窄产生鼾声，通常不伴呼吸暂停", "emit": {"snoring": true}},
+           {"key": "osa", "label": "睡眠呼吸暂停", "hint": "睡眠中反复出现呼吸暂停，可能伴血氧下降",
+            "grades": {"key": "osa_grade", "label": "程度",
+              "options": [
+                {"value": "ahi_5_30", "label": "AHI 5 ～ 30 次/小时", "severity": "moderate", "emit": {"osa": "ahi_5_30"}},
+                {"value": "ahi_gt30", "label": "AHI ＞ 30 次/小时", "severity": "severe", "emit": {"osa": "ahi_gt30"}},
+                {"value": "suspected", "label": "疑似", "severity": "moderate", "emit": {"osa": "suspected"}}
+              ]}},
+           {"key": "rare_syndrome", "label": "已确诊的与气道管理相关的罕见综合征", "severity": "severe",
+            "hint": "颅面短小症(CFM)、Treacher Collins 综合征(TCS)、Pierre Robin 序列征、Nager 综合征、Binder 综合征、腭心面综合征(VCFS)、Stickler 综合征、Marshall 综合征、Van der Woude 综合征、Apert 综合征、黏多糖病、Beckwith 综合征、Klippel-Feil 综合征、Down 综合征、Turner 综合征、呆小症"}
+         ]}
+      ],
+      "aside": "鼾症与睡眠呼吸暂停区分建议：①打不打呼噜？②有没有憋醒？③家人有没有说过你有呼吸暂停？若仅①为是，诊断鼾症；②或③为是，诊断疑似睡眠呼吸暂停。"
+    },
+
+    {
+      "id": "external_indicators",
+      "title": "四、解剖异常相关因素 · 外部指标",
+      "category": "anatomy",
+      "fields": [
+        {"key": "external_indicators", "type": "checkbox_group", "label": "外部指标",
+         "gate": {"key": "has_external_indicators", "label": "外部指标",
+                  "options": [{"value": true, "label": "有"}, {"value": false, "label": "无"}]},
+         "items": [
+           {"key": "mouth_opening", "label": "张口度异常",
+            "grades": {"key": "mouth_opening_grade", "label": "程度",
+              "options": [
+                {"value": "2_3_fingers", "label": "张口度 2 ～ 3 指", "severity": "moderate"},
+                {"value": "lt_2_fingers", "label": "张口度 ＜ 2 指", "severity": "severe"}
+              ]}},
+           {"key": "ulbt", "label": "上唇咬合试验异常",
+            "grades": {"key": "ulbt_grade", "label": "程度",
+              "options": [
+                {"value": "II_III", "label": "上唇咬合试验 Ⅱ 级 ～ Ⅲ 级", "severity": "moderate"},
+                {"value": "IV", "label": "上唇咬合试验 Ⅳ 级", "severity": "severe"}
+              ]}},
+           {"key": "head_neck_rom", "label": "头颈活动度 ≤ 80°", "severity": "moderate",
+            "emit": {"head_neck_rom_le80": true}},
+           {"key": "jaw_aligned", "label": "颌前伸时下门牙与上门牙平齐", "severity": "moderate",
+            "emit": {"jaw_protrusion": "aligned"}},
+           {"key": "jaw_cannot", "label": "下颌无法前伸", "severity": "severe",
+            "emit": {"jaw_protrusion": "cannot"}},
+           {"key": "mandible_retrusion", "label": "下颌退缩",
+            "grades": {"key": "mandible_retrusion_grade", "label": "程度",
+              "options": [
+                {"value": "mild", "label": "轻度下颌退缩", "severity": "moderate", "emit": {"mandible_retrusion": "mild"}},
+                {"value": "severe", "label": "严重下颌退缩（如「鸟嘴」畸形）", "severity": "severe", "emit": {"mandible_retrusion": "severe"}}
+              ]}},
+           {"key": "buck_teeth", "label": "上门牙突出明显（龅牙）", "severity": "moderate",
+            "emit": {"buck_teeth": true}},
+           {"key": "loose_teeth", "label": "牙齿松动", "severity": "moderate"},
+           {"key": "sternomental_le12", "label": "胸颏间距 ≤ 12 cm", "severity": "moderate"},
+           {"key": "tongue_mental_le5_5", "label": "舌颏间距 ≤ 5.5 cm", "severity": "moderate"},
+           {"key": "beard", "label": "络腮胡", "severity": "moderate", "emit": {"beard": true}},
+           {"key": "short_neck", "label": "脖颈短", "severity": "moderate"},
+           {"key": "thick_neck", "label": "脖颈粗（＞40 cm）", "severity": "moderate"},
+           {"key": "macroglossia", "label": "巨舌", "severity": "severe"}
+         ]}
+      ]
+    },
+
+    {
+      "id": "airway_disease",
+      "title": "五、病理性改变 · 存在气道相关疾病",
+      "category": "pathology",
+      "fields": [
+        {"key": "airway_disease", "type": "checkbox_group", "label": "存在气道相关疾病",
+         "gate": {"key": "has_airway_disease", "label": "存在气道相关疾病",
+                  "options": [{"value": true, "label": "有"}, {"value": false, "label": "无"}]},
+         "items": [
+           {"key": "nasopharyngeal_mass", "label": "鼻咽肿物", "severity": "mild"},
+           {"key": "epiglottic_mass_clear", "label": "对声门无遮挡的会厌肿物", "severity": "mild"},
+           {"key": "oropharyngeal_mass", "label": "口咽肿物",
+            "grades": {"key": "oropharyngeal_mass_grade", "label": "程度",
+              "options": [
+                {"value": "lt50_left", "label": "对路径遮挡 ＜50% 且局限在左侧", "severity": "moderate"},
+                {"value": "lt50_right", "label": "对路径遮挡 ＜50% 且局限在右侧", "severity": "severe"},
+                {"value": "gt50", "label": "对路径遮挡 ＞50%", "severity": "severe"}
+              ]}},
+           {"key": "hypopharyngeal_mass", "label": "下咽肿物"},
+           {"key": "supraglottic_mass", "label": "喉咽声门上肿物",
+            "grades": {"key": "supraglottic_mass_grade", "label": "程度",
+              "options": [
+                {"value": "clear", "label": "未遮挡声门", "severity": "moderate"},
+                {"value": "obstructing", "label": "遮挡声门", "severity": "severe"}
+              ]}},
+           {"key": "vocal_cord_mass", "label": "声带肿物",
+            "grades": {"key": "vocal_cord_mass_grade", "label": "程度", "pending_severity": true,
+              "options": [
+                {"value": "clear", "label": "无遮挡"},
+                {"value": "lt25", "label": "遮挡＜25%"},
+                {"value": "25_to_50", "label": "25～50%"},
+                {"value": "50_to_75", "label": "50～75%"},
+                {"value": "gt75", "label": "＞75%"},
+                {"value": "lt50_upper", "label": "对声门遮挡 ＜50% 且局限在声门上半部分", "severity": "moderate", "legacy": true},
+                {"value": "lt50_lower", "label": "对声门遮挡 ＜50% 且局限在声门下半部分", "severity": "severe", "legacy": true}
+              ]}},
+           {"key": "subglottic_mass", "label": "声门下肿物", "severity": "moderate"},
+           {"key": "vocal_cord_palsy", "label": "声带麻痹",
+            "grades": {"key": "vocal_cord_palsy_grade", "label": "程度",
+              "options": [
+                {"value": "unilateral", "label": "单侧声带麻痹", "severity": "moderate"},
+                {"value": "bilateral_passable", "label": "双侧声带麻痹，但声门大小足以通过导管", "severity": "moderate"},
+                {"value": "bilateral_impassable", "label": "双侧声带麻痹，且声门大小不足以通过导管", "severity": "severe"}
+              ]}},
+           {"key": "epiglottitis", "label": "会厌炎",
+            "grades": {"key": "epiglottitis_grade", "label": "程度",
+              "options": [
+                {"value": "clear", "label": "未遮挡声门", "severity": "moderate"},
+                {"value": "obstructing", "label": "遮挡声门", "severity": "severe"}
+              ]}},
+           {"key": "tonsillitis", "label": "咽峡炎",
+            "grades": {"key": "tonsillitis_grade", "label": "程度",
+              "options": [
+                {"value": "clear", "label": "未遮挡声门", "severity": "moderate"},
+                {"value": "obstructing", "label": "遮挡声门", "severity": "severe"}
+              ]}},
+           {"key": "tracheal_rupture", "label": "气管破裂", "severity": "moderate"},
+           {"key": "laryngeal_stenosis", "label": "喉狭窄",
+            "grades": {"key": "laryngeal_stenosis_grade", "label": "程度",
+              "options": [
+                {"value": "I", "label": "Ⅰ度"},
+                {"value": "II", "label": "Ⅱ度"},
+                {"value": "III", "label": "Ⅲ度"}
+              ]}},
+           {"key": "postoperative_glottic_change", "label": "声门术后改变"},
+           {"key": "tracheal_stenosis", "label": "主气道狭窄",
+            "grades": {"key": "tracheal_stenosis_grade", "label": "程度",
+              "options": [
+                {"value": "lt50_smooth", "label": "＜50% 的主气道内部平滑狭窄", "severity": "moderate"},
+                {"value": "lt50_raised", "label": "＜50% 的主气道内部凸起狭窄", "severity": "severe"},
+                {"value": "gt50", "label": "＞50% 的主气道内部狭窄", "severity": "severe"}
+              ]}}
+         ]}
+      ]
+    },
+
+    {
+      "id": "trauma",
+      "title": "六、病理性改变 · 颌面部创伤",
+      "category": "pathology",
+      "fields": [
+        {"key": "trauma", "type": "checkbox_group", "label": "存在颌面部创伤",
+         "gate": {"key": "has_trauma", "label": "存在颌面部创伤",
+                  "options": [{"value": true, "label": "有"}, {"value": false, "label": "无"}]},
+         "items": [
+           {"key": "skin_only", "label": "创伤部位局限在皮肤", "severity": "mild"},
+           {"key": "intact_no_bleed", "label": "创伤部位在气道内部，未对气道完整性造成影响，且无活动性出血", "severity": "moderate"},
+           {"key": "intact_bleeding", "label": "创伤部位在气道内部，未对气道完整性造成影响，有活动性出血", "severity": "severe"},
+           {"key": "integrity_affected", "label": "创伤部位在气道内部，对气道完整性造成影响", "severity": "severe"}
+         ]}
+      ]
+    },
+
+    {
+      "id": "radiotherapy",
+      "title": "七、病理性改变 · 头颈部放疗史",
+      "category": "pathology",
+      "fields": [
+        {"key": "radiotherapy", "type": "checkbox_group", "label": "头颈部放疗史", "single": true,
+         "gate": {"key": "has_radiotherapy", "label": "头颈部放疗史",
+                  "options": [{"value": true, "label": "有"}, {"value": false, "label": "无"}]},
+         "items": [
+           {"key": "no_changes", "label": "未引起张口度或头颈活动度改变", "severity": "mild",
+            "emit": {"neck_radiotherapy": "no_changes"}},
+           {"key": "with_changes", "label": "引起张口度或头颈活动度改变", "severity": "severe",
+            "emit": {"neck_radiotherapy": "with_changes"}}
+         ]}
+      ]
+    },
+
+    {
+      "id": "clinical_signs",
+      "title": "八、病理性改变 · 临床体征",
+      "category": "pathology",
+      "fields": [
+        {"key": "clinical_signs", "type": "checkbox_group", "label": "临床体征",
+         "gate": {"key": "has_clinical_signs", "label": "临床体征",
+                  "options": [{"value": true, "label": "有"}, {"value": false, "label": "无"}]},
+         "items": [
+           {"key": "laryngeal_obstruction", "label": "喉梗阻",
+            "grades": {"key": "laryngeal_obstruction_grade", "label": "程度",
+              "options": [
+                {"value": "I", "label": "Ⅰ 度：安静时无呼吸困难，活动或哭闹时有轻度呼吸困难", "severity": "moderate"},
+                {"value": "II", "label": "Ⅱ 度：安静时有轻度吸气性呼吸困难、喉喘鸣", "severity": "moderate"},
+                {"value": "III", "label": "Ⅲ 度：吸气性呼吸困难、喉喘鸣/三凹征明显", "severity": "severe"},
+                {"value": "IV", "label": "Ⅳ 度：呼吸极度困难，衰竭状，缺氧性症状明显", "severity": "severe"}
+              ]}},
+           {"key": "dysphagia", "label": "吞咽困难", "severity": "moderate"},
+           {"key": "nasal_obstruction", "label": "鼻塞", "severity": "mild"},
+           {"key": "oronasal_bleeding", "label": "口鼻出血", "severity": "moderate"},
+           {"key": "sore_throat", "label": "咽痛", "severity": "mild"},
+           {"key": "globus", "label": "咽部异物感", "severity": "moderate"},
+           {"key": "hoarseness", "label": "声音嘶哑", "severity": "moderate"},
+           {"key": "chronic_cough", "label": "慢性咳嗽", "severity": "mild"},
+           {"key": "sputum", "label": "咳痰", "severity": "mild"},
+           {"key": "hemoptysis", "label": "咯血（痰中带血）", "severity": "moderate"}
+         ]}
+      ]
+    },
+
+    {
+      "id": "laryngoscopy",
+      "title": "九、病理性改变 · 喉镜检查",
+      "category": "pathology",
+      "fields": [
+        {"key": "laryngoscopy", "type": "checkbox_group", "label": "喉镜检查",
+         "gate": {"key": "has_laryngoscopy", "label": "喉镜检查",
+                  "options": [{"value": true, "label": "有"}, {"value": false, "label": "无"}]},
+         "items": [
+           {"key": "vocal_cord_view", "label": "声带显露情况",
+            "grades": {"key": "vocal_cord_view_grade", "label": "程度",
+              "options": [
+                {"value": "full", "label": "完整观察到声带，包括前联合", "severity": "mild"},
+                {"value": "no_commissure", "label": "声带观察不完全，前联合不可见", "severity": "moderate"},
+                {"value": "only_process", "label": "声带观察不完全，声带前三分之二不可见，仅可见杓状软骨声带突", "severity": "moderate"},
+                {"value": "thyroid_only", "label": "声带不可见，仅可见甲状软骨", "severity": "severe"}
+              ]}},
+           {"key": "larynx_invisible", "label": "喉部不可见，仅可见舌根", "severity": "severe"},
+           {"key": "tracheal_rings", "label": "气管环显露情况",
+            "grades": {"key": "tracheal_rings_grade", "label": "程度",
+              "options": [
+                {"value": "ge7", "label": "可见七条或更多气管环", "severity": "mild"},
+                {"value": "5_6", "label": "可见五至六条气管环", "severity": "mild"},
+                {"value": "3_4", "label": "可见三至四条气管环", "severity": "moderate"},
+                {"value": "le2", "label": "可见两条或更少气管环", "severity": "severe"}
+              ]}},
+           {"key": "smooth_path", "label": "视频显示平滑的气管插管路径", "severity": "mild"},
+           {"key": "sga_obstruction", "label": "可能妨碍声门上设备置入的肿块或其他解剖结构异常", "severity": "severe"},
+           {"key": "anterior_lesion", "label": "气道前方可能会因喉镜/视频喉镜检查而受损的病变", "severity": "severe"}
+         ]}
+      ]
+    },
+
+    {
+      "id": "physiology",
+      "title": "十、生理性异常相关因素",
+      "category": "physiology",
+      "fields": [
+        {"key": "physiology", "type": "checkbox_group", "label": "生理性异常",
+         "gate": {"key": "has_physiology", "label": "生理性异常",
+                  "options": [{"value": true, "label": "有"}, {"value": false, "label": "无"}]},
+         "items": [
+           {"key": "hypoxemia", "label": "低氧血症", "severity": "severe",
+            "hint": "如急性呼吸衰竭低氧血症的患者、OSA 患者"},
+           {"key": "hypotension", "label": "低血压",
+            "grades": {"key": "hypotension_grade", "label": "程度",
+              "options": [
+                {"value": "tolerated", "label": "耐受的低血压", "severity": "moderate", "emit": {"daps_hypotension": true}},
+                {"value": "shock", "label": "休克低血压", "severity": "severe", "emit": {"daps_hypotension": true}}
+              ]}},
+           {"key": "rv_failure", "label": "右心功能不全", "severity": "moderate",
+            "hint": "如慢性肺动脉高压、肺栓塞或急性右心衰竭；超声心动图提示右心扩大、下腔静脉扩张、室间隔突向左心等"},
+           {"key": "metabolic_acidosis", "label": "严重的代谢性酸中毒", "severity": "severe",
+            "hint": "如糖尿病酮症、乳酸酸中毒"},
+           {"key": "neuro_injury", "label": "神经损伤", "severity": "severe", "hint": "如严重颅脑损伤患者"},
+           {"key": "obesity", "label": "肥胖",
+            "grades": {"key": "obesity_grade", "label": "程度",
+              "options": [
+                {"value": "mild", "label": "轻度肥胖：BMI 28.0 ～ 32.5", "severity": "mild"},
+                {"value": "moderate", "label": "中度肥胖：BMI 32.5 ～ 37.5", "severity": "moderate"},
+                {"value": "severe", "label": "重度肥胖：BMI ≥ 37.5", "severity": "severe"}
+              ]}},
+           {"key": "uri", "label": "上呼吸道感染",
+            "grades": {"key": "uri_grade", "label": "程度",
+              "options": [
+                {"value": "no_rales", "label": "上呼吸道感染但听诊无痰鸣音", "severity": "moderate"},
+                {"value": "rales", "label": "上呼吸道感染但听诊有痰鸣音", "severity": "severe"}
+              ]}},
+           {"key": "full_stomach", "label": "饱胃", "severity": "severe"}
+         ]}
+      ]
+    },
+
+    {
+      "id": "tve_endoscopy",
+      "title": "十一、TVE 内镜所见",
+      "category": null,
+      "note": "供 TVE 评分使用。左右侧仅作记录，计分按位置只计一次。",
+      "collapsible": true,
+      "fields": [
+        {"key": "tve_lesions", "label": "病变位置", "type": "side_matrix",
+         "sides": [{"value": "R", "label": "右"}, {"value": "L", "label": "左"}],
+         "rows": [
+           {"key": "hypopharynx", "label": "下咽", "points": 0},
+           {"key": "supraglottic", "label": "声门上区", "points": 2},
+           {"key": "arytenoids", "label": "杓状软骨", "points": 1},
+           {"key": "vocal_cords", "label": "声带", "points": 0},
+           {"key": "vestibular_folds", "label": "室带", "points": 1},
+           {"key": "epiglottis", "label": "会厌", "points": 0}
+         ]},
+        {"key": "tve_viewing_restriction", "label": "病变导致的视野遮挡", "type": "radio",
+         "options": [
+           {"value": "none", "label": "无"},
+           {"value": "lt50", "label": "＜50%"},
+           {"value": "ge50", "label": "≥50%"}
+         ]},
+        {"key": "tve_pharyngeal_secretion", "label": "咽部分泌物潴留", "type": "radio",
+         "options": [{"value": true, "label": "有"}, {"value": false, "label": "无"}]}
+      ]
+    },
+
+    {
+      "id": "daps_inputs",
+      "title": "十二、DAPS 补充项",
+      "category": null,
+      "collapsible": true,
+      "collapsed_by_default": true,
+      "note": "原表单未采集。常规择期病例可整组跳过；急诊或危重病例展开填写。整组未填则 DAPS 显示「未评估」。",
+      "fields": [
+        {"key": "daps_shift_change", "label": "气管插管时处于早晚交班", "type": "checkbox", "points": 2},
+        {"key": "daps_dyspnea", "label": "呼吸困难", "type": "checkbox", "points": 2},
+        {"key": "daps_vomiting", "label": "呕吐", "type": "checkbox", "points": 3},
+        {"key": "daps_shock_index_ge09", "label": "休克指数 ≥ 0.9", "type": "checkbox", "points": 2},
+        {"key": "daps_ph_lt73", "label": "pH ＜ 7.3", "type": "checkbox", "points": 4},
+        {"key": "daps_fever", "label": "发热", "type": "checkbox", "points": 2},
+        {"key": "daps_unstable", "label": "病情不稳定患者", "type": "checkbox", "points": 2},
+        {"key": "daps_gcs_lt15", "label": "GCS ＜ 15 分", "type": "checkbox", "points": 2},
+        {"key": "daps_anxiety", "label": "焦虑", "type": "checkbox", "points": 1}
+      ]
+    },
+
+    {
+      "id": "scores",
+      "title": "十三、间接指标（系统自动生成）",
+      "category": null,
+      "readonly": true,
+      "fields": [
+        {"key": "score_wilson", "label": "Wilson 评分（预测插管困难）", "type": "computed", "compute": "wilson"},
+        {"key": "score_diffmask", "label": "DIFFMASK 评分（预测面罩通气困难）", "type": "computed", "compute": "diffmask"},
+        {"key": "score_tve", "label": "TVE 评分（预测困难气道管理）", "type": "computed", "compute": "tve"},
+        {"key": "score_daps", "label": "DAPS 评分（预测生理性困难气道）", "type": "computed", "compute": "daps"},
+        {"key": "suggested_grade", "label": "建议分级", "type": "computed", "compute": "suggested_grade",
+         "badge": "草案 · 仅供参考", "hint": "规则待临床定稿，不作为正式建议"}
+      ]
+    },
+
+    {
+      "id": "tool",
+      "title": "十四、插管工具（可多选）",
+      "category": null,
+      "fields": [
+        {"key": "tool", "label": "插管工具", "type": "checkbox_multi", "required": true, "dictionary": "tool",
+         "options": [
+           {"value": "tuoren_vl", "label": "驼人可视喉镜"},
+           {"value": "ue_vl", "label": "UE 可视喉镜"},
+           {"value": "ue_rigid", "label": "UE 硬镜"},
+           {"value": "kehui_vl", "label": "科惠可视喉镜"},
+           {"value": "disposcope", "label": "帝视光棒"},
+           {"value": "nuojie", "label": "诺捷光棒"},
+            {"value": "flexible", "label": "软镜"},
+            {"value": "laryngeal_mask", "label": "喉罩"}
+         ]}
+      ]
+    },
+
+    {
+      "id": "process",
+      "title": "十五、插管过程相关因素",
+      "category": null,
+      "fields": [
+        {"key": "process_factors", "label": "过程因素", "type": "checkbox_multi", "dictionary": "special",
+         "options": [
+           {"value": "fogging", "label": "镜头起雾"},
+           {"value": "secretion", "label": "分泌物"},
+           {"value": "bleeding", "label": "出血"}
+         ]}
+      ]
+    },
+
+    {
+      "id": "post_objective",
+      "title": "十六、插管后评价 · 客观（IDS）",
+      "category": null,
+      "fields": [
+        {"key": "attempts", "label": "总尝试次数", "type": "number", "min": 1, "max": 20,
+         "hint": "= IDS N1 + 1，与下方 N1 联动；此值即文件名中的次数含义（本例共尝试几次）"},
+        {"key": "ids_n1", "label": "N1 额外尝试次数", "type": "number", "min": 0, "max": 19,
+         "hint": "每多一次尝试 +1 分"},
+        {"key": "ids_n2", "label": "N2 额外操作者人数", "type": "number", "min": 0, "max": 10,
+         "hint": "每增加一名直接尝试插管的操作者 +1 分"},
+        {"key": "ids_n3", "label": "N3 替代技术次数", "type": "number", "min": 0, "max": 10,
+         "hint": "改变体位、更换喉镜片/导管/加用管芯、经鼻↔经口、改用软镜或经喉罩插管，每项 +1 分"},
+        {"key": "ids_n4", "label": "N4 声门暴露（Cormack 分级 − 1）", "type": "radio",
+         "options": [
+           {"value": 0, "label": "0：声带完全暴露（Cormack Ⅰ）"},
+           {"value": 1, "label": "1：暴露声门下段（Cormack Ⅱ）"},
+           {"value": 2, "label": "2：仅暴露会厌（Cormack Ⅲ）"},
+           {"value": 3, "label": "3：会厌未显露（Cormack Ⅳ）"}
+         ],
+         "hint": "由首名操作者在首次经口尝试时评估；经鼻盲插成功则 N4 = 0"},
+        {"key": "ids_n5", "label": "N5 喉镜提拉力", "type": "radio",
+         "options": [{"value": 0, "label": "0：无需较大用力"}, {"value": 1, "label": "1：需增加提拉力"}]},
+        {"key": "ids_n6", "label": "N6 舌根压力", "type": "radio",
+         "options": [{"value": 0, "label": "0：未施加"}, {"value": 1, "label": "1：需舌根按压"}],
+         "hint": "Sellick 手法不计分"},
+        {"key": "ids_n7", "label": "N7 声带位置", "type": "radio",
+         "options": [{"value": 0, "label": "0：外展或未显露"}, {"value": 1, "label": "1：内收，阻碍导管插入"}]},
+        {"key": "ids_abandoned", "label": "放弃插管尝试", "type": "checkbox",
+         "hint": "勾选后 IDS 记为 ∞（插管失败）"},
+        {"key": "score_ids", "label": "IDS 合计", "type": "computed", "compute": "ids"}
+      ]
+    },
+
+    {
+      "id": "post_subjective",
+      "title": "十七、插管后评价 · 主观分级",
+      "category": null,
+      "fields": [
+        {"key": "subjective_grade", "label": "由插管者完成的分级", "type": "radio", "required": true,
+         "options": [
+           {"value": 1, "label": "1 级：可从容诱导后使用常规工具顺利建立气道（本研究中为使用可视喉镜插管）"},
+           {"value": 2, "label": "2 级：可相对安全地诱导，但需使用高阶或联合工具（本研究中为使用管芯、软镜等插管）"},
+           {"value": 3, "label": "3 级：诱导后再建立气道风险极高，需使用清醒插管技术"}
+         ],
+         "hint": "例：虽采用管芯完成插管，但用喉镜也可完成，记 1 级；虽采用喉镜完成插管，但使用管芯更顺利、安全，记 2 级"},
+        {"key": "special_notes", "label": "特殊情况", "type": "checkbox_multi", "dictionary": "special",
+         "options": [
+           {"value": "bleeding", "label": "出血"},
+           {"value": "extreme_difficulty", "label": "极困难"},
+           {"value": "awake_intubation", "label": "清醒插管"}
+         ],
+         "hint": "字典可在后台维护，录入时可新增"}
+      ]
+    }
+  ]
+}

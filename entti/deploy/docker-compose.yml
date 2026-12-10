@@ -1,0 +1,42 @@
+# 群晖 Container Manager 项目 "entti"
+#
+# 部署前确认：
+#   1. 共享文件夹 /volume1/ENT-TI 已建，子目录 inbox / videos / data / export 已建
+#   2. 已建专用服务账号（建议名 entti-svc），并取得它的 uid:gid 填进 .env
+#   3. .env 里已设置 ENTTI_ADMIN_TOKEN（危险操作口令）
+#
+# 关于 user: 这一行 —— api 容器必须以那个服务账号的身份运行，不能用默认的 root。
+# 以 root 写出的文件属主是 root，DSM 的用户经 File Station 或 SMB 去看归档视频时
+# 可能读不到；以服务账号运行，文件才会继承共享文件夹的 ACL，科室的人才看得见。
+# web 容器只读挂载、且 nginx 需要 root 才能绑定 80 端口，因此保持默认。
+
+services:
+  api:
+    image: entti-api:0.1.40
+    container_name: entti-api
+    restart: unless-stopped
+    user: "${ENTTI_UID}:${ENTTI_GID}"
+    environment:
+      - TZ=Asia/Shanghai
+      - ENTTI_ADMIN_TOKEN=${ENTTI_ADMIN_TOKEN}
+      - ENTTI_PORTAL_SITE_ID=${ENTTI_PORTAL_SITE_ID:-}
+      - ENTTI_PORTAL_KEY=${ENTTI_PORTAL_KEY:-}
+    volumes:
+      - /volume1/ENT-TI/inbox:/inbox
+      - /volume1/ENT-TI/videos:/videos
+      - /volume1/ENT-TI/data:/data
+      - /volume1/ENT-TI/export:/export
+    mem_limit: 1g
+
+  web:
+    image: entti-web:0.1.40
+    container_name: entti-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - /volume1/ENT-TI/videos:/videos:ro
+      - /volume1/ENT-TI/data:/data:ro
+    depends_on:
+      - api
+    mem_limit: 128m

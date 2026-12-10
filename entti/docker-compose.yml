@@ -1,0 +1,30 @@
+# 本地开发用。NAS 上用 deploy/docker-compose.yml。
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: entti-api:dev
+    environment:
+      - TZ=Asia/Shanghai
+      - ENTTI_ADMIN_TOKEN=dev-token
+    volumes:
+      - ./devdata/inbox:/inbox
+      - ./devdata/videos:/videos
+      - ./devdata/data:/data
+      - ./devdata/export:/export
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: entti-web:dev
+    ports:
+      - "8080:80"
+    volumes:
+      - ./devdata/videos:/videos:ro
+      - ./devdata/data:/data:ro
+    depends_on:
+      - api
+    restart: unless-stopped
