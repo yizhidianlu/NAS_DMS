@@ -1,5 +1,7 @@
 # ENT-TI 在线填写站 v0.1.13：手动文件交接
 
+更新由部署 Agent 接手时，参见 [外网更新交接手册](AGENT-HANDOFF.md)。
+
 主域名 https://eentdms.team。独立 Windows 后台和专属 Cloudflare Tunnel；不复用 PB_System 的环境、凭据、数据库、端口或任务。NAS 不连接外网。
 
 ## 独立运行目录
