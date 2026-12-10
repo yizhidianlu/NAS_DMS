@@ -118,7 +118,7 @@ $config = [ordered]@{
         upgrade_script = (Join-Path $opsDir 'Upgrade-Portal.ps1')
     }
 }
-if (Test-Path -LiteralPath $configPath -PathType Leaf -and -not $Force) {
+if ((Test-Path -LiteralPath $configPath -PathType Leaf) -and -not $Force) {
     $existing = ConvertFrom-Json -InputObject (Read-TextUtf8 $configPath)
     Write-Host "配置已存在，保留原有设置：$configPath" -ForegroundColor Yellow
     Write-Host "（如需按当前参数重建，请加 -Force）"

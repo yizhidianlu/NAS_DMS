@@ -544,6 +544,38 @@ Test-Case '执行器：暂存包哈希不符时拒绝' {
 
 Write-Host '=== 脚本守卫 ===' -ForegroundColor Cyan
 
+Test-Case '安装器：部署脚本、写配置、重复安装保留配置' {
+    $installRoot = Join-Path $work 'install-root'
+    $installSync = Join-Path $work 'sync-for-install'
+    New-Item -ItemType Directory -Path $installSync -Force | Out-Null
+    $installArgs = @('-InstallRoot', $installRoot, '-SyncRoot', $installSync, '-KeyFile', $keyPath, '-SkipTask')
+
+    $first = Invoke-Child (Join-Path $deployDir 'Install-Receiver.ps1') $installArgs -AllowFailure
+    Assert-Equal 0 $first.code ("首次安装失败：" + ($first.output -join ' | '))
+    foreach ($name in @('Handoff-Common.ps1', 'Receive-Release.ps1', 'Invoke-Harness.ps1', 'Upgrade-App.ps1', 'Upgrade-Portal.ps1')) {
+        Assert-True (Test-Path -LiteralPath (Join-Path $installRoot "ops\$name")) "缺少已部署脚本：$name"
+    }
+    Assert-True (Test-Path -LiteralPath (Join-Path $installRoot 'keys\signing.key')) '缺少写入的密钥'
+    $config = ConvertFrom-Json -InputObject (Read-TextUtf8 (Join-Path $installRoot 'receiver.json'))
+    Assert-Equal $installSync $config.sync_root 'sync_root 应写入配置'
+    Assert-Equal (Join-Path $installRoot 'ops\Invoke-Harness.ps1') $config.notify.command[-1] '通知命令应指向已部署的执行器'
+    Assert-Equal 45 $config.sync_grace_minutes '同步宽限期默认值'
+    Assert-Equal 'command' $config.notify.mode '默认通知模式'
+
+    $second = Invoke-Child (Join-Path $deployDir 'Install-Receiver.ps1') $installArgs -AllowFailure
+    Assert-Equal 0 $second.code ("重复安装失败：" + ($second.output -join ' | '))
+    Assert-True (($second.output -join "`n") -match '保留原有设置') '重复安装应保留原配置'
+
+    # 已有配置时传入不同 -SyncRoot 只告警、不覆盖
+    $otherSync = Join-Path $work 'sync-other'
+    New-Item -ItemType Directory -Path $otherSync -Force | Out-Null
+    $third = Invoke-Child (Join-Path $deployDir 'Install-Receiver.ps1') @('-InstallRoot', $installRoot, '-SyncRoot', $otherSync, '-KeyFile', $keyPath, '-SkipTask') -AllowFailure
+    Assert-Equal 0 $third.code '传入不同同步目录时应成功但保留原配置'
+    Assert-True (($third.output -join "`n") -match '不同') '应提示同步目录与现有配置不同'
+    $unchanged = ConvertFrom-Json -InputObject (Read-TextUtf8 (Join-Path $installRoot 'receiver.json'))
+    Assert-Equal $installSync $unchanged.sync_root '未加 -Force 时不应改写 sync_root'
+}
+
 Test-Case '所有脚本语法可解析' {
     $parserErrors = @()
     foreach ($script in @($receiverScript, $publisherScript, $harnessScript, $appUpgradeScript, $portalUpgradeScript, $portalBuildScript, (Join-Path $deployDir 'Install-Receiver.ps1'), (Join-Path $deployDir 'build-windows-release.ps1'))) {
