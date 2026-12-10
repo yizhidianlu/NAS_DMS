@@ -1,0 +1,4 @@
+# 签名密钥与临时产物只留在本机，绝不入库。
+signing.key
+receiver.json
+*.tmp
