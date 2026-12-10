@@ -300,6 +300,20 @@ Test-Case '接收：维护窗口外只等待' {
     Assert-Equal 'waiting_window' (Get-Status $sync 'rel-window').state '窗口外应标记 waiting_window'
 }
 
+Test-Case '接收：不传 -Now 时取当前时间' {
+    $sync = New-SyncDir
+    Invoke-Publish $sync 'rel-now' $appPackage $null | Out-Null
+    $config = New-ReceiverConfig 'now' $sync -Queue
+    # 计划任务调用时不带 -Now、不带 -HealthOverride：PS 5.1 里未绑定的 [datetime] 参数是 $null，
+    # 早先的兜底写法只判了 [datetime]::MinValue，会一路走到 $Now.ToString('o') 抛 InvokeMethodOnNull。
+    Invoke-Child $receiverScript @('-Config', $config, '-DryRun') | Out-Null
+    $status = Get-Status $sync 'rel-now'
+    $text = [string]$status.updated_at
+    Assert-True ($text -match '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}') "updated_at 应为可解析的时间（实际「$text」）"
+    $parsed = [datetime]::Parse($text)
+    Assert-True ($parsed -gt (Get-Date).AddDays(-1) -and $parsed -lt (Get-Date).AddMinutes(5)) 'updated_at 应接近当前时间'
+}
+
 Test-Case '接收：窗口内标记为将提交' {
     $sync = New-SyncDir
     Invoke-Publish $sync 'rel-window' $appPackage $null | Out-Null

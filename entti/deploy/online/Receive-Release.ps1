@@ -144,7 +144,9 @@ $notifyModeValue = [string](Get-DataValue $notifyConfig 'mode')
 $notifyMode = if ($notifyModeValue) { $notifyModeValue } else { 'queue' }
 $notifyCommand = Get-DataValue $notifyConfig 'command'
 
-if ($Now -eq [datetime]::MinValue) { $Now = Get-Date }
+# 未传入 -Now 时，[datetime] 参数并不会自动取 [datetime]::MinValue，而是 $null；
+# 二者都要兜住，否则后面的 $Now.ToString('o') 会抛 InvokeMethodOnNull。
+if ($null -eq $Now -or $Now -eq [datetime]::MinValue) { $Now = Get-Date }
 if (-not $DryRun) {
     foreach ($dir in @($stateRoot, $inboxRoot)) {
         if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
