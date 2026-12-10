@@ -64,9 +64,13 @@ $stopped = $false
 $switched = $false
 try {
     [IO.Compression.ZipFile]::ExtractToDirectory($PackageZip, $work)
+    # 顶层目录名随打包脚本而定（entti-forms-v<版本> / entti-forms-win-v<版本>），按 SHA256SUMS.txt 定位。
     $packageRoot = Join-Path $work $releaseName
-    if (-not (Test-Path -LiteralPath $packageRoot -PathType Container)) {
-        throw "升级包结构异常：未找到顶层目录 $releaseName"
+    if (-not (Test-Path -LiteralPath (Join-Path $packageRoot 'SHA256SUMS.txt') -PathType Leaf)) {
+        $candidates = @(Get-ChildItem -LiteralPath $work -Directory -Force |
+                Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'SHA256SUMS.txt') -PathType Leaf })
+        if ($candidates.Count -eq 1) { $packageRoot = $candidates[0].FullName }
+        else { throw "升级包结构异常：未找到唯一的顶层目录（含 SHA256SUMS.txt）：$PackageZip" }
     }
 
     $sumsPath = Join-Path $packageRoot 'SHA256SUMS.txt'

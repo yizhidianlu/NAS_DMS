@@ -354,18 +354,23 @@ try {
                 }
             }
 
-            $upgradeScript = $null
-            if ($kind -eq 'app') {
-                $opsDir = Join-Path $stageDir 'ops'
-                if (-not (Test-Path -LiteralPath (Join-Path $opsDir 'Upgrade-App.ps1'))) {
-                    New-Item -ItemType Directory -Path $opsDir -Force | Out-Null
-                    Expand-ZipSubset $stagedPath '(^|/)ops/[^/]+\.ps1$' $opsDir
-                }
-                $upgradeScript = Join-Path $opsDir 'Upgrade-App.ps1'
+            # 包内自带执行脚本（ops\*.ps1）时优先用包内的，安装时布下的副本作为回退。
+            $scriptName = if ($kind -eq 'app') { 'Upgrade-App.ps1' } else { 'Upgrade-Portal.ps1' }
+            $opsDir = Join-Path $stageDir 'ops'
+            if (-not (Test-Path -LiteralPath (Join-Path $opsDir $scriptName))) {
+                New-Item -ItemType Directory -Path $opsDir -Force | Out-Null
+                Expand-ZipSubset $stagedPath '(^|/)ops/[^/]+\.ps1$' $opsDir
+            }
+            $packagedScript = Join-Path $opsDir $scriptName
+            $upgradeScript = if (Test-Path -LiteralPath $packagedScript -PathType Leaf) {
+                $packagedScript
+            }
+            elseif ($kind -eq 'app') {
+                $packagedScript
             }
             else {
                 $portalSection = Get-DataValue $script:Settings 'portal'
-                $upgradeScript = [string](Get-DataValue $portalSection 'upgrade_script')
+                [string](Get-DataValue $portalSection 'upgrade_script')
             }
             if ([string]::IsNullOrWhiteSpace($upgradeScript) -or -not (Test-Path -LiteralPath $upgradeScript -PathType Leaf)) {
                 throw "找不到升级脚本：$upgradeScript"

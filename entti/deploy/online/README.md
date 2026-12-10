@@ -57,13 +57,21 @@ powershell -ExecutionPolicy Bypass -File Install-Receiver.ps1 `
 # 1. 打包（复用 build_release.ps1 已导出的镜像）
 powershell -ExecutionPolicy Bypass -File build-windows-release.ps1 -Version 0.1.41
 
-# 2. 写入坚果云同步目录（可只发其中一个包）
+# 2. 外网填写站：把验收过的旧包补成发布包（补 release.json、ops\ 与 SHA256SUMS.txt）
+powershell -ExecutionPolicy Bypass -File build-portal-release.ps1 `
+  -Version 0.1.13 -Source "..\release\entti-forms-v0.1.13.zip" -Notes "十六、人为因素"
+
+# 3. 写入坚果云同步目录（可只发其中一个包）
 powershell -ExecutionPolicy Bypass -File Publish-Release.ps1 `
-  -SyncRoot "C:\Users\jielu\Nutstore\我的坚果云\ENTTI-Release" `
+  -SyncRoot "C:\Users\jielu\Nutstore\2\我的坚果云\ENTTI-Release" `
   -AppPackage "..\release\entti-win-v0.1.41.zip" `
-  -PortalPackage "..\release\entti-forms-v0.1.13.zip" `
+  -PortalPackage "..\release\entti-forms-win-v0.1.13.zip" `
   -Notes "十六、人为因素"
 ```
+
+`build-portal-release.ps1` 输出的外网填写站包名带 `-win-`（`entti-forms-win-v0.1.13.zip`），
+与应用的 `entti-win-vX.Y.Z.zip` 对齐；包内顶层目录、`SHA256SUMS.txt` 与 `ops\Upgrade-Portal.ps1`
+已按升级脚本的要求生成，可直接交给 `Publish-Release.ps1`。
 
 发布脚本按「大文件 → 清单 → 签名 → READY」顺序写入，接收器只处理带 `READY` 的目录，
 并按清单里的 SHA-256 判断包是否同步完整；未完整且文件较新时保持 `syncing`，下一轮再看。
@@ -100,6 +108,8 @@ powershell -ExecutionPolicy Bypass -File Publish-Release.ps1 `
 - **Invoke-Harness.ps1**：读取 `<kind>.request.json`，核对暂存包 SHA-256、维护窗口与管理员权限，
   以单实例锁执行升级脚本，把 `RESULT/VERSION/FORM_VERSION/BACKUP` 与输出尾部写入 `result.json`。
   同一请求成功后重复调用直接跳过。
+- **执行脚本来源**：包内 `ops\*.ps1` 优先（暂存时解出），包内没有时才退回安装时布在
+  `D:\ENTTI_Handoff\ops` 的副本，因此升级脚本本身也能随包更新，不必重装接收器。
 
 ## 安全边界
 

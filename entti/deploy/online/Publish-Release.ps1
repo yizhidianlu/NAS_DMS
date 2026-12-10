@@ -5,7 +5,7 @@
 #
 # 日常发布：
 #   powershell -ExecutionPolicy Bypass -File Publish-Release.ps1 `
-#     -SyncRoot "C:\Users\jielu\Nutstore\我的坚果云\ENTTI-Release" `
+#     -SyncRoot "C:\Users\jielu\Nutstore\2\我的坚果云\ENTTI-Release" `
 #     -KeyFile "$env:USERPROFILE\.entti-release\signing.key" `
 #     -AppPackage "..\release\entti-win-v0.1.41.zip" `
 #     -PortalPackage "..\release\entti-forms-v0.1.13.zip" `

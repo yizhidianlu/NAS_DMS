@@ -14,6 +14,7 @@ $publisherScript = Join-Path $deployDir 'Publish-Release.ps1'
 $harnessScript = Join-Path $deployDir 'Invoke-Harness.ps1'
 $appUpgradeScript = Join-Path $deployDir 'Upgrade-App.ps1'
 $portalUpgradeScript = Join-Path $deployDir 'Upgrade-Portal.ps1'
+$portalBuildScript = Join-Path $deployDir 'build-portal-release.ps1'
 
 $work = Join-Path $env:TEMP ('entti-online-tests-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work -Force | Out-Null
@@ -76,7 +77,8 @@ function New-FakePackage([string]$Kind, [string]$Version, [string]$FormVersion, 
     [IO.File]::WriteAllBytes((Join-Path $root "images\$Kind-$Version.bin"), [byte[]](1..64))
     if ($WithOps) {
         New-Item -ItemType Directory -Path (Join-Path $root 'ops') -Force | Out-Null
-        Write-TextAtomic (Join-Path $root 'ops\Upgrade-App.ps1') "# fake upgrade script`n"
+        $scriptName = if ($Kind -eq 'app') { 'Upgrade-App.ps1' } else { 'Upgrade-Portal.ps1' }
+        Write-TextAtomic (Join-Path $root "ops\$scriptName") "# fake upgrade script`n"
     }
     Write-JsonAtomic (Join-Path $root 'release.json') ([ordered]@{
             format       = 'entti-win-package/1'
@@ -247,6 +249,47 @@ Test-Case '发布：重复编号默认拒绝覆盖' {
     Assert-True (($result.output -join "`n") -match '已存在') '应提示编号已存在'
 }
 
+Test-Case '打包：外网填写站补清单与执行脚本' {
+    # 旧格式外网包（只有 SHA256SUMS.txt）不能被发布，先确认这道闸，再确认打包脚本能补齐。
+    $legacyRoot = Join-Path $work 'legacy-portal\entti-forms-v0.1.14'
+    foreach ($relative in @('portal\run.py', 'portal\supervisor.py', 'backend\app\__init__.py', 'frontend\dist-portal\portal.html')) {
+        $target = Join-Path $legacyRoot $relative
+        New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
+        Write-TextAtomic $target "# $relative`n"
+    }
+    New-Item -ItemType Directory -Path (Join-Path $legacyRoot 'form-schema') -Force | Out-Null
+    Write-JsonAtomic (Join-Path $legacyRoot 'form-schema\form_v9.16.json') ([ordered]@{ version = '9.16-r11' })
+    Write-TextAtomic (Join-Path $legacyRoot 'SHA256SUMS.txt') ''
+    $legacyZip = Join-Path $work 'legacy-portal-v0.1.14.zip'
+    New-ZipFromDirectory $legacyRoot $legacyZip -IncludeBaseDirectory
+
+    $sync = New-SyncDir
+    $rejected = Invoke-Publish $sync 'rel-legacy' $appPackage $legacyZip -AllowFailure
+    Assert-True ($rejected.code -ne 0) '缺少 release.json 的旧包应被发布端拒绝'
+    Assert-True (($rejected.output -join "`n") -match 'release\.json') '应提示缺少 release.json'
+
+    $outDir = Join-Path $work 'portal-build'
+    $built = Invoke-Child $portalBuildScript @('-Version', '0.1.14', '-Source', (Join-Path $work 'legacy-portal'), '-OutDir', $outDir)
+    $zipPath = Join-Path $outDir 'entti-forms-win-v0.1.14.zip'
+    Assert-True (Test-Path -LiteralPath $zipPath) '应生成外网填写站包'
+    Assert-True (($built.output -join "`n") -match '9\.16-r11') '输出应包含表单版本'
+
+    $entries = @(Find-ZipEntry $zipPath '.*')
+    foreach ($expected in @('entti-forms-win-v0.1.14/release.json', 'entti-forms-win-v0.1.14/SHA256SUMS.txt', 'entti-forms-win-v0.1.14/ops/Upgrade-Portal.ps1', 'entti-forms-win-v0.1.14/ops/Handoff-Common.ps1', 'entti-forms-win-v0.1.14/portal/run.py')) {
+        Assert-True (@($entries | Where-Object { $_.FullName -eq $expected }).Count -eq 1) "缺少条目：$expected"
+    }
+    $manifest = ConvertFrom-Json -InputObject (Read-ZipText $zipPath 'entti-forms-win-v0.1.14/release.json')
+    Assert-Equal 'portal' $manifest.kind '包类型'
+    Assert-Equal '0.1.14' $manifest.version '版本'
+    Assert-Equal '9.16-r11' $manifest.form_version '表单版本'
+
+    # 打包后的包可以直接发布，且外网填写站仍依赖应用版本。
+    Invoke-Publish $sync 'rel-built' $appPackage $zipPath | Out-Null
+    $release = ConvertFrom-Json -InputObject (Read-TextUtf8 (Join-Path $sync 'releases\rel-built\release.json'))
+    Assert-Equal '0.1.14' $release.artifacts[1].version '发布清单里的外网版本'
+    Assert-Equal '0.1.41' $release.artifacts[1].requires.app '外网填写站应依赖应用版本'
+}
+
 Write-Host '=== 接收端 ===' -ForegroundColor Cyan
 
 Test-Case '接收：维护窗口外只等待' {
@@ -360,6 +403,24 @@ Test-Case '接收：队列模式暂存并逐步推进到 applied' {
     $status = Get-Status $sync 'rel-queue'
     Assert-Equal 'applied' $status.state '两轮后应整体 applied'
     Assert-Equal 2 @($status.artifacts | Where-Object { $_.state -eq 'applied' }).Count '两个产物都应为 applied'
+}
+
+Test-Case '接收：外网请求优先使用包内执行脚本' {
+    # 外网包携带 ops\Upgrade-Portal.ps1 时，用它而不是安装时布下的旧副本。
+    $sync = New-SyncDir
+    $portalWithOps = New-FakePackage 'portal' '0.1.13' $formVersion -WithOps
+    Invoke-Publish $sync 'rel-portal-ops' $appPackage $portalWithOps | Out-Null
+    $config = New-ReceiverConfig 'portal-ops' $sync -Queue
+    $inbox = Join-Path (Split-Path -Parent $config) 'Inbox'
+    Set-PortalRelease '0.1.12'
+
+    Invoke-Receiver $config '2026-12-11T03:00:00' (New-Health '0.1.41' $formVersion $formVersion) | Out-Null
+    $requestPath = Join-Path $inbox 'rel-portal-ops\portal.request.json'
+    Assert-True (Test-Path -LiteralPath $requestPath) '缺少外网请求'
+    $request = ConvertFrom-Json -InputObject (Read-TextUtf8 $requestPath)
+    Assert-True (Test-Path -LiteralPath $request.upgrade_script) '外网升级脚本应存在'
+    Assert-True ($request.upgrade_script -like '*Inbox*') "外网升级脚本应来自暂存包：$($request.upgrade_script)"
+    Assert-Equal (Join-Path $inbox 'rel-portal-ops\ops\Upgrade-Portal.ps1') $request.upgrade_script '应使用包内脚本'
 }
 
 $notifyOk = Join-Path $work 'notify-ok.ps1'
@@ -485,7 +546,7 @@ Write-Host '=== 脚本守卫 ===' -ForegroundColor Cyan
 
 Test-Case '所有脚本语法可解析' {
     $parserErrors = @()
-    foreach ($script in @($receiverScript, $publisherScript, $harnessScript, $appUpgradeScript, $portalUpgradeScript, (Join-Path $deployDir 'Install-Receiver.ps1'), (Join-Path $deployDir 'build-windows-release.ps1'))) {
+    foreach ($script in @($receiverScript, $publisherScript, $harnessScript, $appUpgradeScript, $portalUpgradeScript, $portalBuildScript, (Join-Path $deployDir 'Install-Receiver.ps1'), (Join-Path $deployDir 'build-windows-release.ps1'))) {
         $tokens = $null
         $errors = $null
         [void][System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$tokens, [ref]$errors)
