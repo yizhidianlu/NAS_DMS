@@ -1,6 +1,6 @@
 {
-  "version": "9.16-r10",
-  "compatible_versions": ["9.16-r9", "9.16-r8", "9.16-r7", "9.16-r6", "9.16-r5", "9.16-r4", "9.16-r3", "9.16-r2"],
+  "version": "9.16-r11",
+  "compatible_versions": ["9.16-r10", "9.16-r9", "9.16-r8", "9.16-r7", "9.16-r6", "9.16-r5", "9.16-r4", "9.16-r3", "9.16-r2"],
   "title": "气管插管术前评估与插管后评价表",
   "based_on": ["表单9.16", "术前气道评估细则 v0.5"],
   "effective_from": "2026-09-18",
@@ -16,7 +16,8 @@
     "r7：气道相关疾病新增「喉狭窄」，分Ⅰ度、Ⅱ度、Ⅲ度；兼容既有r2至r6交接文件。",
     "r8：气道相关疾病新增「声门术后改变」，作为独立记录选项；兼容既有r2至r7交接文件。",
     "r9：声带肿物改用五档声门遮挡程度；历史程度及评分保留。",
-    "r10：气道相关疾病新增「下咽肿物」，作为独立记录选项。"
+    "r10：气道相关疾病新增「下咽肿物」，作为独立记录选项。",
+    "r11：在「十五、插管过程相关因素」后新增独立栏目「十六、人为因素」，提供「肌松效果不满意中止插管」「管芯形状不满意中止插管」多选记录项，不参与评分与建议分级；原十六、十七栏目序号顺延；兼容既有r2至r10交接文件。"
   ],
 
   "sections": [
@@ -457,8 +458,21 @@
     },
 
     {
+      "id": "human_factors",
+      "title": "十六、人为因素",
+      "category": null,
+      "fields": [
+        {"key": "human_factors", "label": "人为因素", "type": "checkbox_multi",
+         "options": [
+           {"value": "muscle_relaxant_abort", "label": "肌松效果不满意中止插管"},
+           {"value": "stylet_shape_abort", "label": "管芯形状不满意中止插管"}
+         ]}
+      ]
+    },
+
+    {
       "id": "post_objective",
-      "title": "十六、插管后评价 · 客观（IDS）",
+      "title": "十七、插管后评价 · 客观（IDS）",
       "category": null,
       "fields": [
         {"key": "attempts", "label": "总尝试次数", "type": "number", "min": 1, "max": 20,
@@ -492,7 +506,7 @@
 
     {
       "id": "post_subjective",
-      "title": "十七、插管后评价 · 主观分级",
+      "title": "十八、插管后评价 · 主观分级",
       "category": null,
       "fields": [
         {"key": "subjective_grade", "label": "由插管者完成的分级", "type": "radio", "required": true,

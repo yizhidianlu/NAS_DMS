@@ -52,7 +52,7 @@ def test_old_assignment_to_new_option_roundtrip(client, keyless_portal, assignme
     reloaded = keyless_portal.get('/portal-api/cases', params={'date': rows[0]['info']['surgery_date']}).json()[0]
     assert reloaded['answers']['airway_disease'] == ['tracheal_rupture']
     returned = exported(keyless_portal, saved)
-    assert returned['payload']['form_version'] == '9.16-r10'
+    assert returned['payload']['form_version'] == '9.16-r11'
     result = client.post('/api/portal/import', json=returned).json()
     assert result['imported'] == 1 and not result['errors'], result
     detail = client.get('/api/cases/' + str(result['items'][0]['case_id'])).json()

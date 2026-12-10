@@ -49,7 +49,7 @@ def test_health(client):
     assert r.status_code == 200
     body = r.json()
     assert body["ok"] is True
-    assert body["form_version"] == "9.16-r10"
+    assert body["form_version"] == "9.16-r11"
     from app import __version__
     assert body["version"] == __version__
     assert body["media_tools"]["ffprobe"] is True

@@ -1,11 +1,11 @@
-# 打发布包。在仓库根目录（entti/）执行：
+﻿# 打发布包。在仓库根目录（entti/）执行：
 #   powershell -ExecutionPolicy Bypass -File deploy\build_release.ps1 -Version 0.1.0
 #
 # 产物落在 release\entti-v<版本>\，可直接整目录拷到 U 盘或经 QuickConnect 上传。
 
 param(
   [ValidatePattern('^\d+\.\d+\.\d+$')]
-  [string]$Version = "0.1.40",
+  [string]$Version = "0.1.41",
   [switch]$SkipBuild
 )
 

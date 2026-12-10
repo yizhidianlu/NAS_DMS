@@ -13,7 +13,7 @@ const groups = [
   { name: '基本资料', note: '核对患者信息与基本测量', ids: ['demographics', 'airway_measurements'] },
   { name: '气道评估', note: '有无异常 · 条件展开 · 严重程度', ids: ['special_history', 'external_indicators', 'airway_disease', 'trauma', 'radiotherapy', 'clinical_signs', 'laryngoscopy'] },
   { name: '内镜与生理', note: '生理状态、TVE 与 DAPS', ids: ['physiology', 'tve_endoscopy', 'daps_inputs', 'scores'] },
-  { name: '插管过程', note: '使用工具与过程相关因素', ids: ['tool', 'process'] },
+  { name: '插管过程', note: '使用工具、过程与人为因素', ids: ['tool', 'process', 'human_factors'] },
   { name: '术后评价', note: 'IDS 客观评价与主观分级', ids: ['post_objective', 'post_subjective'] },
 ]
 const active = computed(() => rows.value.find(r => r.id === activeId.value))

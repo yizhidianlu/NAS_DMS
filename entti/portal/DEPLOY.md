@@ -1,10 +1,10 @@
-# ENT-TI 在线填写站 v0.1.12：手动文件交接
+# ENT-TI 在线填写站 v0.1.13：手动文件交接
 
 主域名 https://eentdms.team。独立 Windows 后台和专属 Cloudflare Tunnel；不复用 PB_System 的环境、凭据、数据库、端口或任务。NAS 不连接外网。
 
 ## 独立运行目录
 
-D:\ENTTI_Form_Runtime：python 是独立 Python 3.12，venv 是依赖环境，releases/entti-forms-v0.1.12 是版本代码，shared 是私密配置/数据库，logs 是日志，backups 是备份，ops 是监督脚本。ACL 仅授予当前操作身份、SYSTEM、Administrators。代码包不含数据库、口令或配对密钥。
+D:\ENTTI_Form_Runtime：python 是独立 Python 3.12，venv 是依赖环境，releases/entti-forms-v0.1.13 是版本代码，shared 是私密配置/数据库，logs 是日志，backups 是备份，ops 是监督脚本。ACL 仅授予当前操作身份、SYSTEM、Administrators。代码包不含数据库、口令或配对密钥。
 
 从版本目录设置 PYTHONPATH 为 backend 和版本根后，运行 python -m portal.setup_private --runtime D:\ENTTI_Form_Runtime --origin https://eentdms.team。只初始化一次，生成shared/portal.json与initial-access-password.txt。NAS无需配对配置；旧实例的历史配对值仅供兼容旧文件，保留即可。
 
@@ -30,7 +30,7 @@ D:\ENTTI_Form_Runtime：python 是独立 Python 3.12，venv 是依赖环境，re
 
 ## 手动工作流
 
-NAS 勾选登记 → 导出待填文件 → 网站登录导入 → 填写并导出已填文件 → 人工带回内网 NAS 导入。共享表单 9.16-r10（兼容旧9.16-r2至r9文件） 和评分代码，NAS 负责归档与重算评分。
+NAS 勾选登记 → 导出待填文件 → 网站登录导入 → 填写并导出已填文件 → 人工带回内网 NAS 导入。共享表单 9.16-r11（兼容旧9.16-r2至r10文件） 和评分代码，NAS 负责归档与重算评分。
 
 电脑双栏，手机单列和底部保存，平板按宽度适配。草稿保存到服务器后可换设备；未保存内容只留当前页面内存，不写患者信息到 localStorage。断网保留页面重试，会话到期重新登录继续；并发冲突保留本页草稿供核对。
 
@@ -67,3 +67,7 @@ JSON 最多 500 例 / 5 MiB，含明文，签名不是加密。重复导入不�
 ## v0.1.12 下咽肿物
 
 气道相关疾病新增「下咽肿物」。配套 NAS 版本为 v0.1.39。
+
+## v0.1.13 人为因素
+
+在「十五、插管过程相关因素」后新增独立栏目「十六、人为因素」，提供「肌松效果不满意中止插管」「管芯形状不满意中止插管」两个多选记录项，默认不勾选、不参与评分与建议分级；原十六、十七栏目序号顺延。回传文件升级为 9.16-r11，请先将 NAS 升级到 v0.1.41，再切换网站；旧 r2 至 r10 待填文件仍可读取。

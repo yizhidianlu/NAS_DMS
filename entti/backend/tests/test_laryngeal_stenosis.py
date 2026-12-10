@@ -56,7 +56,7 @@ def test_airway_disease_handoff_preserves_multiple_choices(client, keyless_porta
                    laryngeal_stenosis_grade='II', tracheal_stenosis_grade='gt50')
     saved = save(keyless_portal, rows[0], **answers)
     packet = exported(keyless_portal, saved)
-    assert packet['payload']['form_version'] == '9.16-r10'
+    assert packet['payload']['form_version'] == '9.16-r11'
     assert packet['payload']['rows'][0]['answers']['airway_disease'] == diseases
 
     result = client.post('/api/portal/import', json=packet).json()

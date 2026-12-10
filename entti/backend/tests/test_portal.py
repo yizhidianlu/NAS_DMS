@@ -210,7 +210,7 @@ def test_subglottic_mass_roundtrip_and_repeat_import(client, portal):
     assert saved['computed']['severity']['pathology']=='moderate'
     assert saved['computed']['scores']['suggested_grade']['grade']=='2A'
     packet=exported(portal,saved)
-    assert packet['payload']['form_version']=='9.16-r10'
+    assert packet['payload']['form_version']=='9.16-r11'
     result=client.post('/api/portal/import',json=packet).json()
     assert result['imported']==1 and not result['errors']
     detail=client.get('/api/cases/'+str(result['items'][0]['case_id'])).json()

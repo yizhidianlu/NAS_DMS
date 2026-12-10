@@ -38,7 +38,7 @@ def test_signed_handoff_accepts_additive_previous_schema(kind,version):
     packet=dict(protocol=PROTOCOL,kind=kind,form_version=version,rows=[dict(id='synthetic-one')])
     assert unseal(seal(packet,key),key,kind)==packet
 
-@pytest.mark.parametrize('version',['9.16-r1','9.16-r11',None])
+@pytest.mark.parametrize('version',['9.16-r1','9.16-r12',None])
 def test_signed_handoff_still_rejects_other_versions(version):
     key='synthetic-compatibility-key-not-production'
     packet=dict(protocol=PROTOCOL,kind='assignment',form_version=version,rows=[dict(id='synthetic-one')])

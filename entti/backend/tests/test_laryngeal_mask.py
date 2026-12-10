@@ -65,7 +65,7 @@ def test_legacy_assignment_new_option_roundtrip(client, keyless_portal, version)
     tools = ['flexible', 'laryngeal_mask']
     saved = save(keyless_portal, rows[0], **healthy_form(**rows[0]['answers'], tool=tools))
     returned = exported(keyless_portal, saved)
-    assert returned['payload']['form_version'] == '9.16-r10'
+    assert returned['payload']['form_version'] == '9.16-r11'
     result = client.post('/api/portal/import', json=returned).json()
     assert result['imported'] == 1 and not result['errors'], result
     detail = client.get('/api/cases/' + str(result['items'][0]['case_id'])).json()

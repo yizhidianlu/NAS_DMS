@@ -12,7 +12,7 @@
 
 services:
   api:
-    image: entti-api:0.1.40
+    image: entti-api:0.1.41
     container_name: entti-api
     restart: unless-stopped
     user: "${ENTTI_UID}:${ENTTI_GID}"
@@ -29,7 +29,7 @@ services:
     mem_limit: 1g
 
   web:
-    image: entti-web:0.1.40
+    image: entti-web:0.1.41
     container_name: entti-web
     restart: unless-stopped
     ports:

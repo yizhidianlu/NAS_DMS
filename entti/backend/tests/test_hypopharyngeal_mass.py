@@ -31,7 +31,7 @@ def test_handoff_keeps_hypopharyngeal_mass_and_existing_choice(client, keyless_p
     answers.update(has_airway_disease=True, airway_disease=diseases, supraglottic_mass_grade='obstructing')
     saved = save(keyless_portal, rows[0], **answers)
     packet = exported(keyless_portal, saved)
-    assert packet['payload']['form_version'] == '9.16-r10'
+    assert packet['payload']['form_version'] == '9.16-r11'
     result = client.post('/api/portal/import', json=packet).json()
     assert result['imported'] == 1 and not result['errors'], result
 

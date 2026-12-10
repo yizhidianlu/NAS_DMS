@@ -75,7 +75,7 @@ def test_portal_multi_tool_roundtrip(client,keyless_portal):
     day='2031-08-18'
     assert client.post('/api/schedule',json=[dict(date=day,room='E03',name='合成多工具',hospital_id=' 00A-1 ',first_line='合成医生')]).status_code==201
     packet=client.post('/api/portal/export',params={'date':day}).json()
-    assert packet['payload']['form_version']=='9.16-r10'
+    assert packet['payload']['form_version']=='9.16-r11'
     assert keyless_portal.post('/portal-api/import',json=packet).status_code==200
     row=keyless_portal.get('/portal-api/cases',params={'date':day}).json()[0]
     saved=save(keyless_portal,row,**healthy_form(**row['answers'],tool=TOOLS))

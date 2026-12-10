@@ -49,7 +49,7 @@ def test_handoff_keeps_original_or_new_grade(client, keyless_portal, grade):
     answers.update(has_airway_disease=True, airway_disease=['vocal_cord_mass'], vocal_cord_mass_grade=grade)
     saved = save(keyless_portal, rows[0], **answers)
     packet = exported(keyless_portal, saved)
-    assert packet['payload']['form_version'] == '9.16-r10'
+    assert packet['payload']['form_version'] == '9.16-r11'
     result = client.post('/api/portal/import', json=packet).json()
     assert result['imported'] == 1 and not result['errors'], result
     detail = client.get('/api/cases/' + str(result['items'][0]['case_id'])).json()

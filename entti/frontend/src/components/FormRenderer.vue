@@ -226,7 +226,7 @@ const visible = (sec) => !props.collapsed[sec.id]
             </el-radio-group>
 
             <el-checkbox-group v-else-if="f.type === 'checkbox_multi'" :model-value="Array.isArray(val(f.key)) ? val(f.key) : (f.key === 'tool' && val(f.key) ? [val(f.key)] : [])"
-                               :disabled="readonly" @update:model-value="set(f.key, $event)">
+                               :disabled="readonly" class="sev-group" @update:model-value="set(f.key, $event)">
               <el-checkbox v-for="o in f.options" :key="o.value" :value="o.value" border>
                 {{ o.label }}
               </el-checkbox>

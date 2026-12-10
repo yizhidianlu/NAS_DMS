@@ -221,7 +221,7 @@ def test_compute_case_healthy_is_grade_1a(schema):
     assert out["scores"]["suggested_grade"]["grade"] == "1A"
     assert out["scores"]["wilson"]["score"] == 0
     assert out["scores"]["daps"]["status"] == "not_assessed"
-    assert out["form_version"] == "9.16-r10"
+    assert out["form_version"] == "9.16-r11"
 
 
 def test_compute_case_difficult_airway(schema):
