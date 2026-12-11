@@ -592,7 +592,7 @@ Test-Case '安装器：部署脚本、写配置、重复安装保留配置' {
 
 Test-Case '所有脚本语法可解析' {
     $parserErrors = @()
-    foreach ($script in @($receiverScript, $publisherScript, $harnessScript, $appUpgradeScript, $portalUpgradeScript, $portalBuildScript, (Join-Path $deployDir 'Install-Receiver.ps1'), (Join-Path $deployDir 'build-windows-release.ps1'))) {
+    foreach ($script in @($receiverScript, $publisherScript, $harnessScript, $appUpgradeScript, $portalUpgradeScript, $portalBuildScript, (Join-Path $deployDir 'Install-Receiver.ps1'), (Join-Path $deployDir 'Disable-Receiver.ps1'), (Join-Path $deployDir 'build-windows-release.ps1'))) {
         $tokens = $null
         $errors = $null
         [void][System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$tokens, [ref]$errors)

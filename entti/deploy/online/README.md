@@ -139,6 +139,21 @@ Get-Content D:\ENTTI_Handoff\Inbox\<编号>\app.result.json
 `notify_failed` 连续超过 `max_notify_age_hours`（默认 24 小时）会变成 `failed`，
 确认原因后删除 `D:\ENTTI_Handoff\state\<编号>.json` 让接收器重新处理同一编号。
 
+## 关闭自动通道
+
+不再需要自动升级时，在部署机管理员 PowerShell 中执行：
+
+```powershell
+# 只关计划任务（脚本、密钥、状态保留，可随时恢复）
+powershell -ExecutionPolicy Bypass -File Disable-Receiver.ps1
+
+# 连安装目录一起清掉（签名密钥、状态、暂存包都删除，需要输入 YES 确认）
+powershell -ExecutionPolicy Bypass -File Disable-Receiver.ps1 -Purge
+```
+
+关闭后计划任务不再执行，坚果云里残留的发布包也不会被处理；恢复只需重新运行
+`Install-Receiver.ps1`（已删除密钥时用 `-KeyHex` / `-KeyFile` 重新录入）。
+
 ## 测试
 
 ```powershell
